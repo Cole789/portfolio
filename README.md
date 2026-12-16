@@ -18,7 +18,8 @@ VS Code: **Terminal → Run Task → Start development server**. **Ctrl+Shift+B*
 ```powershell
 npm.cmd run lint     # Oxlint from the official Vite template
 npm.cmd run build    # TypeScript check + production bundle
-npm.cmd run check    # Both checks
+npm.cmd run test     # Simulation and depth checks
+npm.cmd run check    # Lint + tests + production build
 npm.cmd run preview  # http://127.0.0.1:4173/portfolio/
 ```
 
@@ -44,13 +45,19 @@ VS Code Source Control uses the same repository. Git Credential Manager handles 
 - `src/content/`: editable public content; start with `profile.ts`.
 - `src/components/`: shared interface components.
 - `src/sections/`: portfolio sections.
-- `src/scene/`: future environment and 3D effects.
-- `src/simulations/`: future simulation math.
+- `src/scene/`: continuous environment, camera, and 3D objects.
+- `src/simulations/`: PID and Boids math.
 - `src/styles/`: design tokens and styling.
 - `public/assets/`: local images and approved downloads.
 
 Use `${import.meta.env.BASE_URL}assets/filename` for public assets in components so paths work on Pages. Record third-party sources/licenses in `public/assets/ATTRIBUTION.md`.
 
-The introductory page uses public-domain landscape and underwater photography with refractive 3D glass surfaces. Native scrolling reveals the underwater photo across the viewport; the boundary briefly bends the photographic backdrop on desktop. See `DESIGN_DIRECTION.md` for the visual rules and `public/assets/ATTRIBUTION.md` for source/license details. Three.js loads separately at desktop widths; mobile and unavailable WebGL use the simpler CSS glass fallback. Hovering a panel tilts it by at most 1.2 degrees per axis. Reduced-motion preferences disable the tilt, entrance animation, and waterline distortion while preserving the scroll reveal and static glass. The scene renders only when layout, visibility, scroll, or hover input changes. The contact popout uses a native modal dialog for keyboard focus, Escape, and focus restoration.
+The portfolio has eight stages in spec order. `src/scene/depth.ts` maps native scroll positions to one continuous perspective-camera descent. Home shows a true terrain shoreline and water plane together; the camera passes below that plane, then descends through progressively darker open water. The physical seabed stays hidden until the final Engineering Playground stage. There are no photo wipes or crossfades in the desktop scene.
 
-Next: confirm résumé content and implement the eight sections and navigation, then environment effects, signature interactions, and working simulations. Do not add a résumé download until a public PDF is approved. Leave GPA, unverified claims, and missing URLs unpublished. Keep private documents in the ignored `private/` directory.
+`src/scene/createWorld.ts` builds the textured terrain, water, fish schools, floating gears, and skills network. Poly Haven's CC0 photographed sky, grass, and sand are self-hosted in `public/assets/`; sources and authors are in `public/assets/ATTRIBUTION.md`. The previous photos remain only as non-WebGL fallbacks, with the reef photo restricted to the last stage.
+
+`src/scene/VoyageScene.tsx` composites the world behind real refractive glass panels and spherical project capsules. HTML supplies all text, controls, and accessible navigation. The capsule emblems are geometric representations, not project photos. Glass follows direct pointer input up to 3° per axis, including when reduced motion is enabled. Reduced motion disables automatic environmental animation. Mobile uses lower geometry, render-on-input, CSS glass, and no transmission passes. Desktop animation is capped at 30 fps and paused when hidden. Dialogs use native modal focus and Escape behavior.
+
+The floor-stage PID control runs a real fixed-step unit-mass simulation with bounded force, drag, and integral clamping. The fish use separation, alignment, and cohesion in `src/simulations/boids.ts`. `npm.cmd run test` checks descent continuity, seabed visibility, controller response, and school stability. Full capsule-opening choreography, interactive skill-node selection, inverse kinematics, and the dedicated Boids controls remain later interaction work.
+
+Next: expand project documentation with approved media and complete the remaining signature interactions and playground tools. Do not add a résumé download until a public PDF is approved. Leave GPA, unverified claims, and missing URLs unpublished. Keep private documents in the ignored `private/` directory.

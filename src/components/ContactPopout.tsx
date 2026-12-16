@@ -1,11 +1,8 @@
-import { lazy, Suspense, useEffect, useRef } from 'react'
+import { useEffect, useRef } from 'react'
 import { profile } from '../content/profile'
-import { PhotographicEnvironment } from './PhotographicEnvironment'
 import { useGlassTilt } from './useGlassTilt'
 
-const LiquidScene = lazy(() => import('../scene/LiquidScene'))
-
-export function ContactPopout({ onClose, enhanced }: { onClose: () => void; enhanced: boolean }) {
+export function ContactPopout({ onClose }: { onClose: () => void }) {
   const dialogRef = useRef<HTMLDialogElement>(null)
   const surfaceRef = useRef<HTMLElement>(null)
   const tilt = useGlassTilt()
@@ -17,18 +14,18 @@ export function ContactPopout({ onClose, enhanced }: { onClose: () => void; enha
     const previousOverflow = document.body.style.overflow
     dialog.showModal()
     document.body.style.overflow = 'hidden'
+    document.body.classList.add('has-modal')
     return () => {
       dialog.close()
       document.body.style.overflow = previousOverflow
+      document.body.classList.remove('has-modal')
       if (previousFocus instanceof HTMLElement) previousFocus.focus()
     }
   }, [])
 
   return (
     <dialog ref={dialogRef} className="contact-stage" aria-labelledby="contact-title" onCancel={(event) => { event.preventDefault(); onClose() }}>
-      <PhotographicEnvironment className="contact-scenery" />
-      {enhanced && <Suspense fallback={null}><LiquidScene surfaceRef={surfaceRef} dimmed /></Suspense>}
-      <section ref={surfaceRef} className="contact-window liquid-surface" {...tilt}>
+      <section ref={surfaceRef} className="contact-window liquid-surface" data-liquid {...tilt}>
         <button className="close-orb" type="button" aria-label="Close contact window" onClick={onClose} autoFocus>×</button>
         <div className="glass-content">
           <p className="window-caption">Contact</p>
