@@ -188,7 +188,8 @@ export default function LiquidScene({ surfaceRef, dimmed = false }: Props) {
     function syncTilt() {
       if (!surface || disposed) return
       const style = getComputedStyle(surface)
-      glass.rotation.x = parseFloat(style.getPropertyValue('--tilt-x') || '0') * Math.PI / 180
+      // CSS screen coordinates point down; Three's world Y axis points up.
+      glass.rotation.x = -parseFloat(style.getPropertyValue('--tilt-x') || '0') * Math.PI / 180
       glass.rotation.y = parseFloat(style.getPropertyValue('--tilt-y') || '0') * Math.PI / 180
       invalidate()
     }
