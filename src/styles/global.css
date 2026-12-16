@@ -1,0 +1,37 @@
+@import './tokens.css';
+
+* { box-sizing: border-box; }
+html { min-width: 320px; background: #087ca6; }
+body { margin: 0; color: var(--ink); font-family: 'Segoe UI', Arial, sans-serif; line-height: 1.6; }
+a { color: inherit; }
+a:focus-visible { outline: 3px solid #004c70; outline-offset: 5px; }
+.skip-link { position: fixed; top: -100px; left: 20px; padding: 12px 20px; background: white; z-index: 10; }
+.skip-link:focus { top: 12px; }
+.landscape { position: fixed; inset: 0; overflow: hidden; z-index: -1; background: linear-gradient(#31a8e8, #bfefff 60%, #e4fcff 69%, #0795b5 70%, #075379); }
+.sun { position: absolute; width: 180px; height: 180px; top: -65px; right: 15%; border-radius: 50%; background: #fffde1; box-shadow: 0 0 90px 70px #fffcd575; }
+.cloud { position: absolute; width: 280px; height: 65px; border-radius: 50%; background: #ffffffb0; filter: blur(12px); }
+.cloud-one { top: 19%; left: -35px; transform: rotate(-8deg); }
+.cloud-two { top: 31%; right: -60px; width: 430px; opacity: .75; }
+.hill { position: absolute; width: 110%; border-radius: 50% 50% 0 0; }
+.hill-back { height: 25%; bottom: 16%; left: -45%; transform: rotate(12deg); background: linear-gradient(170deg, #c4ed75, #56a731 55%, #286f40); }
+.hill-front { height: 20%; bottom: 13%; right: -60%; transform: rotate(-15deg); background: linear-gradient(180deg, #c4eb64, #4eaa40 45%, #18845b); }
+.ocean { position: absolute; bottom: 0; height: 25%; width: 100%; border-top: 2px solid #e8ffffaf; background: repeating-linear-gradient(178deg, transparent 0 30px, #b3ffff25 32px, transparent 34px), linear-gradient(#32c7d5a6, #075879); }
+.site-header { display: flex; align-items: center; justify-content: space-between; max-width: 1440px; margin: auto; padding: 30px 5vw; }
+.monogram { font-weight: 800; font-size: 1.4rem; text-decoration: none; letter-spacing: -.07em; }
+.monogram span { color: white; padding-left: 7px; font-size: 1rem; }
+.header-link { font-size: .9rem; font-weight: 600; text-decoration: none; padding: 8px 18px; background: #ffffff9c; border: 1px solid #fff; border-radius: 30px; }
+.hero { min-height: calc(100svh - 160px); display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 40px 24px 80px; }
+.glass-panel { width: min(100%, 820px); padding: clamp(28px, 6vw, 64px); border: 1px solid #fff; border-radius: var(--panel-radius); background: linear-gradient(145deg, #fffffff5, #eafaffdf 65%, #cff4f9e6); box-shadow: 0 25px 70px #07527d35, inset 0 2px 0 #fff; backdrop-filter: blur(18px); }
+.eyebrow { display: flex; align-items: center; gap: 10px; margin: 0 0 32px; font-size: .76rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; color: #22647b; }
+.status-dot { width: 8px; height: 8px; border-radius: 50%; background: #2c9662; box-shadow: 0 0 0 4px #38a76a18; }
+h1 { font-size: clamp(2.6rem, 5.4vw, 4.4rem); line-height: 1.06; letter-spacing: -.055em; margin: 0 0 22px; font-weight: 650; max-width: 650px; }
+.headline { font-size: clamp(1.1rem, 2.5vw, 1.5rem); line-height: 1.4; margin: 0 0 24px; color: #086d89; font-weight: 600; }
+.intro { color: #35566b; max-width: 480px; font-size: 1.05rem; }
+.contact-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.button { display: inline-flex; align-items: center; gap: 28px; padding: 12px 24px; border-radius: 28px; border: 1px solid #a2cbd8; background: linear-gradient(#fff, #e0f2f8); text-decoration: none; font-weight: 600; box-shadow: inset 0 1px #fff, 0 3px 8px #1747600c; }
+.button:hover { filter: brightness(.97); }
+.button.primary { color: white; background: linear-gradient(#1a99b9, #087291); border-color: #167795; }
+.coming-soon { color: #49677b; font-size: .82rem; margin: 32px 0 0; max-width: 390px; }
+.horizon-label { font-size: .8rem; letter-spacing: .03em; color: #123f56; text-align: center; margin-top: 28px; background: #efffffcc; padding: 4px 14px; border-radius: 20px; }
+footer { padding: 12px 24px 24px; color: #e8fcff; font-size: .75rem; text-align: center; }
+@media (max-width: 600px) { .site-header { padding: 20px 24px; } .hero { padding: 25px 18px 65px; } .glass-panel { backdrop-filter: none; } .eyebrow { margin-bottom: 24px; font-size: .65rem; } .contact-links { gap: 10px; } .button { padding: 11px 18px; gap: 16px; font-size: .9rem; } .horizon-label { font-size: .72rem; } }
