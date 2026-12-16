@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { interpolateDepth, isFloorStage, stages } from '../src/scene/depth.ts'
+import { cameraLookOffset, interpolateDepth, isFloorStage, stages } from '../src/scene/depth.ts'
 import { simulatePID } from '../src/simulations/pid.ts'
 import { stepSchool } from '../src/simulations/boids.ts'
 
@@ -13,6 +13,7 @@ test('descent is continuous and crosses one persistent surface before open water
   }
   assert.ok(interpolateDepth(0) > 0)
   assert.ok(interpolateDepth(1) < 0)
+  assert.ok(Math.abs(cameraLookOffset(-1e-6) - cameraLookOffset(1e-6)) < .001)
 })
 test('the seabed stays hidden throughout the seven preceding stages', () => {
   for (let stage = 0; stage <= 6; stage++) assert.equal(isFloorStage(stage), false)

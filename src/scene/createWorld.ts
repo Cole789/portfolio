@@ -1,7 +1,7 @@
 import * as T from 'three'
 import { HDRLoader } from 'three/addons/loaders/HDRLoader.js'
 import { stepSchool, type Fish } from '../simulations/boids'
-import { isFloorStage } from './depth'
+import { cameraLookOffset, isFloorStage } from './depth'
 
 const asset = (name: string) => `${import.meta.env.BASE_URL}assets/${name}`
 
@@ -185,7 +185,7 @@ export function createWorld(renderer: T.WebGLRenderer, invalidate: () => void, c
     get environment() { return scene.environment },
     update(depth: number, progress: number, time: number, dt: number) {
       camera.position.set(0, depth, 24)
-      camera.lookAt(0, depth + (depth > 0 ? -3.5 : -.7), -65)
+      camera.lookAt(0, depth + cameraLookOffset(depth), -65)
       const submerged = T.MathUtils.smoothstep(-depth, -.05, 1.5)
       const lower = Math.min(7, Math.floor(progress)), upper = Math.min(7, lower + 1)
       fog.color.copy(depthColors[lower]).lerp(depthColors[upper], progress - lower)

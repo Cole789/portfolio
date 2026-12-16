@@ -19,6 +19,11 @@ export function interpolateDepth(progress: number) {
 
 export function isFloorStage(progress: number) { return progress >= 6.55 }
 
+export function cameraLookOffset(depth: number) {
+  const t = Math.max(0, Math.min(1, (2 - depth) / 4))
+  return -3.5 + 2.8 * t * t * (3 - 2 * t)
+}
+
 export function getVoyage() {
   const anchors = stages.map(stage => {
     const element = document.getElementById(stage.id)
