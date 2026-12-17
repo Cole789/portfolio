@@ -14,6 +14,7 @@ function App() {
   const [contact, setContact] = useState(false)
   const [project, setProject] = useState<Project | null>(null)
   const [active, setActive] = useState(0)
+  const [motion, setMotion] = useState(true)
   const tilt = useGlassTilt()
 
   useEffect(() => {
@@ -37,7 +38,7 @@ function App() {
     <a className="skip-link" href="#home">Skip to content</a>
     <div className="world-fallback" aria-hidden="true" />
     <Suspense fallback={null}><VoyageScene /></Suspense>
-    <header className="site-header"><a className="monogram" href="#home" aria-label="Coleman Donahue home">CD</a><a className="header-link" href={profile.github}>GitHub ↗</a></header>
+    <header className="site-header"><a className="monogram" href="#home" aria-label="Coleman Donahue home">CD</a><div className="header-actions"><button className="header-link" type="button" aria-pressed={!motion} onClick={()=>{const next=!motion;setMotion(next);document.documentElement.dataset.sceneMotion=next?'playing':'paused';document.dispatchEvent(new Event('scene-motion'))}}>{motion?'Pause scene':'Play scene'}</button><a className="header-link" href={profile.github}>GitHub ↗</a></div></header>
     <nav className="depth-nav" aria-label="Explore by depth"><span className="depth-track" />{stages.map((stage, i) => <a key={stage.id} href={`#${stage.id}`} aria-label={stage.label} aria-current={active === i ? 'location' : undefined}><span className="depth-orb" /><span className="depth-label">{stage.label}</span></a>)}</nav>
     <main id="main">
       <section id="home" className="depth-stage home-stage" aria-labelledby="home-title">
