@@ -63,3 +63,14 @@ All Poly Haven metadata and licenses checked December 15, 2026. Public asset API
 - Existing transparent PNG renders of illustrated fish, not photographs. No model files are loaded or rendered by the portfolio.
 - Modifications: perspective positioning, mirroring, subtle mesh deformation, fog, and Boids-driven motion at runtime. No pixel edits.
 - Source checked: December 17, 2026.
+
+## rolling-hill-adrien-olichon.jpg
+
+- Title: Lush Green Hill under a Clear Blue Sky.
+- Photographer: Adrien Olichon.
+- Source: https://www.pexels.com/photo/lush-green-hill-under-a-clear-blue-sky-34672351/
+- Download: https://images.pexels.com/photos/34672351/pexels-photo-34672351.jpeg?auto=compress&cs=tinysrgb&w=1920
+- License: Pexels License, https://www.pexels.com/license/ ; free website use and modification permitted.
+- Modifications: source-served 1920px image; runtime crop, sky masking, bright green color grade, edge feathering and submerged blue fade. No pixel edits. Displayed as perspective cards closer to the camera.
+- Source checked: December 17, 2026. No trees, buildings, people or mountain scenery.
+The visible sky uses the upper cloud portion of the Adrien Olichon photograph. coastal-sky.hdr supplies reflection lighting; the earlier Lynn Greyling landscape is retained as an unused legacy asset.
